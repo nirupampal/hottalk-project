@@ -1,0 +1,352 @@
+.report-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at top left, rgba(255, 228, 188, 0.85), transparent 34%),
+    radial-gradient(circle at top right, rgba(255, 192, 209, 0.8), transparent 28%),
+    linear-gradient(180deg, #fff5f1 0%, #ffe7ef 46%, #efe6ea 100%);
+  color: #26161b;
+  padding: 96px 0 96px;
+}
+
+.report-hero {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px 18px;
+  background: linear-gradient(180deg, #ff3f56 0%, #ffc92b 100%);
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+}
+
+.report-back {
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #d82e4a;
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.report-logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.report-logo img {
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+}
+
+.report-shell {
+  width: min(560px, 92vw);
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+
+.report-intro,
+.report-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 117, 143, 0.2);
+  border-radius: 22px;
+  box-shadow: 0 16px 30px rgba(97, 52, 67, 0.12);
+}
+
+.report-intro {
+  padding: 22px 20px;
+}
+
+.report-badge {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #ffe5ec;
+  color: #cb2d4b;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.report-intro h1 {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.report-intro p {
+  margin: 0;
+  color: #5d434a;
+  line-height: 1.65;
+}
+
+.report-card {
+  padding: 18px;
+}
+
+.report-form {
+  display: grid;
+  gap: 14px;
+}
+
+.report-form label {
+  display: grid;
+  gap: 7px;
+}
+
+.report-form span {
+  font-size: 13px;
+  font-weight: 800;
+  color: #342229;
+}
+
+.report-form input,
+.report-form textarea {
+  width: 100%;
+  border: 2px solid #ffb4c3;
+  border-radius: 18px;
+  background: #fff7f9;
+  color: #2e1d23;
+  padding: 12px 14px;
+  font: inherit;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.report-form input:focus,
+.report-form textarea:focus {
+  border-color: #ff5473;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 84, 115, 0.14);
+}
+
+.report-form textarea {
+  min-height: 180px;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+.report-field textarea {
+  border-radius: 20px;
+}
+
+.report-submit {
+  border: none;
+  border-radius: 999px;
+  padding: 13px 18px;
+  background: linear-gradient(180deg, #ff5d7c 0%, #ff2f54 100%);
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 14px 24px rgba(255, 47, 84, 0.26);
+}
+
+.report-success-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 6;
+  background: rgba(27, 15, 21, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.report-success-modal {
+  width: min(92vw, 380px);
+  max-height: min(76vh, 620px);
+  background: #fff4f7;
+  border-radius: 22px;
+  border: 2px solid rgba(255, 122, 148, 0.28);
+  padding: 18px;
+  text-align: center;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.24);
+  display: grid;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.report-success-modal-icon {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto;
+  border-radius: 14px;
+  background: #ffe7ee;
+  color: #d82e4a;
+  display: grid;
+  place-items: center;
+}
+
+.report-success-modal h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.report-success-modal p {
+  margin: 0;
+  color: #5a4047;
+  line-height: 1.55;
+}
+
+.report-success-modal-btn {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, #ff5d7c 0%, #ff2f54 100%);
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 12px 18px rgba(255, 53, 93, 0.2);
+}
+
+.report-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 10px 12px 12px;
+  background: #ff4c66;
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+  box-shadow: 0 -12px 24px rgba(0, 0, 0, 0.18);
+  z-index: 4;
+}
+
+.report-nav .nav-btn {
+  border: none;
+  background: none;
+  color: #ffe5ed;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+
+.report-nav .nav-btn svg {
+  color: #ffe5ed;
+}
+
+.report-nav .nav-btn.active,
+.report-nav .nav-btn.active svg {
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .report-page {
+    padding-top: 92px;
+  }
+
+  .report-hero {
+    padding: 11px 14px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .report-page {
+    padding-top: 84px;
+    padding-bottom: 92px;
+  }
+
+  .report-hero {
+    padding: 10px 12px 16px;
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+  }
+
+  .report-back {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
+  .report-logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .report-shell {
+    width: calc(100vw - 16px);
+    gap: 12px;
+  }
+
+  .report-intro {
+    padding: 18px 16px;
+  }
+
+  .report-card {
+    padding: 14px;
+  }
+
+  .report-form input,
+  .report-form textarea {
+    font-size: 16px;
+  }
+
+  .report-form textarea {
+    min-height: 200px;
+  }
+
+  .report-submit {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .report-hero {
+    gap: 8px;
+    padding: 10px 10px 14px;
+  }
+
+  .report-back {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .report-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .report-intro h1 {
+    font-size: 24px;
+  }
+
+  .report-intro p {
+    font-size: 13px;
+  }
+
+  .report-success-modal {
+    width: min(92vw, 380px);
+    padding: 18px;
+  }
+}

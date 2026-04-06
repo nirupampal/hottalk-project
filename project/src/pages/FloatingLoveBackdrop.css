@@ -1,0 +1,94 @@
+.welcome-flow-page-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgba(255, 114, 148, 0.28), transparent 24%),
+    radial-gradient(circle at 8% 18%, rgba(220, 35, 67, 0.14), transparent 22%),
+    radial-gradient(circle at 78% 72%, rgba(255, 173, 190, 0.26), transparent 28%),
+    linear-gradient(180deg, #fff8fa 0%, #ffe6ee 52%, #fff9fb 100%);
+}
+
+.welcome-flow-page-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.floating-love-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floating-love-heart {
+  position: absolute;
+  left: var(--heart-left);
+  top: var(--heart-top);
+  display: block;
+  font-size: var(--heart-size);
+  line-height: 1;
+  color: rgb(201 18 50 / var(--heart-opacity));
+  filter: blur(var(--heart-blur)) drop-shadow(0 8px 18px rgba(163, 17, 42, 0.14));
+  transform: translate(-50%, -50%) rotate(var(--heart-rotate));
+  animation: floating-love-heart-drift var(--heart-duration) ease-in-out infinite;
+  animation-delay: var(--heart-delay);
+}
+
+.floating-love-backdrop.is-welcome .floating-love-heart {
+  font-size: calc(var(--heart-size) * 1.18);
+  color: rgb(225 10 48 / var(--heart-opacity));
+  filter: blur(var(--heart-blur)) drop-shadow(0 8px 18px rgba(192, 8, 52, 0.2));
+}
+
+.floating-love-heart::before {
+  content: "\2665";
+}
+
+@keyframes floating-love-heart-drift {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--heart-rotate)) scale(1);
+  }
+
+  50% {
+    transform:
+      translate(-50%, calc(-50% - 12px))
+      rotate(calc(var(--heart-rotate) + 8deg))
+      scale(1.08);
+  }
+}
+
+@media (max-width: 768px) {
+  .welcome-flow-page-content {
+    width: 100%;
+  }
+
+  .floating-love-heart {
+    font-size: calc(var(--heart-size) * 0.82);
+  }
+}
+
+@media (max-width: 560px) {
+  .floating-love-heart {
+    font-size: calc(var(--heart-size) * 0.74);
+  }
+
+  .floating-love-backdrop:not(.is-welcome) .floating-love-heart:nth-child(3n) {
+    display: none;
+  }
+
+  .floating-love-backdrop.is-welcome .floating-love-heart:nth-child(5n) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-love-heart {
+    animation: none;
+  }
+}

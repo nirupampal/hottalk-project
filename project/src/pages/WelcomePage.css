@@ -1,0 +1,363 @@
+.page.Welcome_page {
+  display: block;
+  min-height: 100vh;
+  padding: 0;
+  background:
+    radial-gradient(circle at top right, rgba(255, 121, 167, 0.24), transparent 30%),
+    radial-gradient(circle at bottom left, rgba(255, 182, 211, 0.36), transparent 36%),
+    linear-gradient(145deg, #fff9fc 0%, #ffd8e7 48%, #fffdfd 100%);
+}
+
+.welcome-page-screen {
+  width: 100%;
+  min-height: 100vh;
+  padding: clamp(1.5rem, 4vw, 2.6rem) clamp(1rem, 4vw, 1.5rem) clamp(2rem, 5vw, 3rem);
+}
+
+.welcome-page-content {
+  position: relative;
+  z-index: 1;
+  width: min(96vw, 980px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+  text-align: center;
+}
+
+.welcome-page-top-actions {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.welcome-page-logo-frame {
+  position: relative;
+  width: clamp(132px, 24vw, 188px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ff4a70 0%, #ff8aa5 100%);
+  box-shadow: 0 18px 45px rgba(226, 47, 86, 0.24);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.welcome-page-logo-frame::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0);
+  box-shadow: 0 0 0 rgba(255, 122, 174, 0);
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+  pointer-events: none;
+}
+
+.welcome-page-logo-frame:hover,
+.welcome-page-logo-frame:focus-within {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 55px rgba(226, 47, 86, 0.34);
+}
+
+.welcome-page-logo-frame:hover::after,
+.welcome-page-logo-frame:focus-within::after {
+  opacity: 1;
+  transform: scale(1.03);
+  border-color: rgba(255, 236, 244, 0.96);
+  box-shadow:
+    0 0 0 5px rgba(255, 157, 193, 0.18),
+    0 0 22px rgba(255, 76, 116, 0.52),
+    0 0 42px rgba(255, 76, 116, 0.28);
+}
+
+.welcome-page-logo-glow {
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 76, 116, 0.34) 0%, transparent 72%);
+  filter: blur(14px);
+  transition: transform 220ms ease, filter 220ms ease, opacity 220ms ease;
+}
+
+.welcome-page-logo-frame:hover .welcome-page-logo-glow,
+.welcome-page-logo-frame:focus-within .welcome-page-logo-glow {
+  transform: scale(1.08);
+  filter: blur(18px);
+  opacity: 1;
+}
+
+.welcome-page-logo-image {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid rgba(255, 255, 255, 0.88);
+  background: #ffffff;
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.welcome-page-logo-frame:hover .welcome-page-logo-image,
+.welcome-page-logo-frame:focus-within .welcome-page-logo-image {
+  border-color: rgba(255, 248, 251, 0.98);
+  box-shadow: 0 0 24px rgba(255, 189, 217, 0.44);
+}
+
+.welcome-page-kicker {
+  margin: 0;
+  color: #b93f72;
+  font-size: clamp(0.95rem, 2vw, 1.12rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.welcome-page-title {
+  margin: 0;
+  max-width: 100%;
+  color: #8f1f53;
+  font-family: "Inter", sans-serif;
+  font-size: clamp(1.2rem, 4.2vw, 3rem);
+  font-weight: 800;
+  line-height: 1.02;
+  white-space: nowrap;
+}
+
+.welcome-page-legal {
+  width: min(100%, 880px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.welcome-page-legal-title {
+  margin: 0;
+  color: #28182b;
+  font-size: clamp(1.55rem, 3vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+.welcome-page-legal-line {
+  width: min(250px, 38vw);
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #bf1238 0%, #df4b6a 100%);
+}
+
+.welcome-page-legal-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.welcome-page-legal-row {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.95rem 1.35rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid #b31f63;
+  box-shadow: 0 10px 24px rgba(179, 31, 99, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.welcome-page-legal-row-button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.welcome-page-legal-row-button:hover,
+.welcome-page-legal-row-button:focus-visible {
+  transform: translateY(-2px);
+  background: #fff6fa;
+  border-color: #d93d86;
+  box-shadow: 0 16px 28px rgba(179, 31, 99, 0.18);
+  outline: none;
+}
+
+.welcome-page-legal-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  line-height: 1;
+  background: linear-gradient(180deg, #f7c967 0%, #db8c2c 100%);
+  box-shadow: 0 8px 18px rgba(179, 31, 99, 0.14);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.welcome-page-legal-row-button:hover .welcome-page-legal-icon,
+.welcome-page-legal-row-button:focus-visible .welcome-page-legal-icon {
+  transform: scale(1.06);
+  box-shadow: 0 10px 20px rgba(179, 31, 99, 0.2);
+}
+
+.welcome-page-legal-icon.is-gold {
+  background: linear-gradient(180deg, #f7c967 0%, #db8c2c 100%);
+}
+
+.welcome-page-legal-icon.is-peach {
+  background: linear-gradient(180deg, #ffd4bc 0%, #f09f71 100%);
+}
+
+.welcome-page-legal-icon.is-violet {
+  background: linear-gradient(180deg, #a98eff 0%, #6b47d7 100%);
+}
+
+.welcome-page-legal-icon.is-amber {
+  background: linear-gradient(180deg, #ffd875 0%, #ff9e2a 100%);
+}
+
+.welcome-page-legal-icon.is-bronze {
+  background: linear-gradient(180deg, #d7b58f 0%, #95654b 100%);
+}
+
+.welcome-page-legal-icon.is-silver {
+  background: linear-gradient(180deg, #f6f6fb 0%, #bcbfd2 100%);
+}
+
+.welcome-page-legal-icon.is-pink {
+  background: linear-gradient(180deg, #ff86c2 0%, #ff3a93 100%);
+}
+
+.welcome-page-legal-label {
+  color: #7f1a4a;
+  font-size: clamp(1rem, 1.8vw, 1.18rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.welcome-page-button {
+  margin-top: 0.65rem;
+  min-width: min(100%, 230px);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.95rem 1.5rem;
+  background: linear-gradient(90deg, #ff6a3d 0%, #ff2f6d 100%);
+  color: #ffffff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 18px 26px rgba(198, 63, 30, 0.2);
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    filter 220ms ease;
+  will-change: transform, box-shadow, filter;
+}
+
+.welcome-page-user-button {
+  margin-top: 0;
+  min-width: 0;
+}
+
+.welcome-page-button:hover,
+.welcome-page-button:focus-visible {
+  animation: welcome-page-button-blink 3.8s ease-in-out infinite;
+  outline: none;
+}
+
+@keyframes welcome-page-button-blink {
+  0%,
+  72%,
+  100% {
+    box-shadow:
+      0 18px 26px rgba(198, 63, 30, 0.2),
+      0 0 0 rgba(255, 47, 109, 0);
+    filter: brightness(1);
+    transform: translateY(0) scale(1);
+  }
+
+  78%,
+  90% {
+    box-shadow:
+      0 12px 22px rgba(198, 63, 30, 0.16),
+      0 0 10px rgba(255, 47, 109, 0.12);
+    filter: brightness(0.95);
+    transform: translateY(0) scale(0.995);
+  }
+
+  84%,
+  96% {
+    box-shadow:
+      0 22px 34px rgba(198, 63, 30, 0.32),
+      0 0 24px rgba(255, 111, 61, 0.46),
+      0 0 42px rgba(255, 47, 109, 0.36);
+    filter: brightness(1.16);
+    transform: translateY(-1px) scale(1.01);
+  }
+}
+
+@media (max-width: 600px) {
+  .welcome-page-screen {
+    width: 100%;
+    min-height: 100vh;
+    padding: 1.4rem 1rem 2rem;
+  }
+
+  .welcome-page-content {
+    width: 100%;
+    min-height: 100vh;
+    gap: 0.85rem;
+  }
+
+  .welcome-page-title {
+    white-space: normal;
+  }
+
+  .welcome-page-legal {
+    gap: 0.85rem;
+  }
+
+  .welcome-page-top-actions {
+    justify-content: flex-end;
+  }
+
+  .welcome-page-legal-row {
+    min-height: 48px;
+    padding: 0.9rem 1rem;
+    border-radius: 18px;
+  }
+
+  .welcome-page-legal-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    font-size: 0.68rem;
+  }
+
+  .welcome-page-legal-label {
+    font-size: 0.98rem;
+  }
+
+  .welcome-page-button {
+    width: 100%;
+  }
+}

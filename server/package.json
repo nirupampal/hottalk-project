@@ -1,0 +1,30 @@
+{
+  "name": "hottalk-server",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Hot Talk backend server with Express, Mongoose, and Google OAuth",
+  "main": "server.js",
+  "scripts": {
+    "build:host": "npm --prefix ../project run build",
+    "build:user": "npm --prefix ../../user_project run build",
+    "build": "npm run build:host && npm run build:user",
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "agora-access-token": "^2.0.4",
+    "agora-rtc-sdk-ng": "^4.24.3",
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.7.0",
+    "multer": "^2.1.1",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3"
+  }
+}
